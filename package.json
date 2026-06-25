@@ -1,0 +1,17 @@
+{
+  "name": "openbackpack",
+  "version": "0.0.1",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "publish": "npm publish"
+  },
+  "keywords": [],
+  "author": "GrahamQuan",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/GrahamQuan/openbackpack"
+  },
+  "license": "MIT"
+}
