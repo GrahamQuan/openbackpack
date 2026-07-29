@@ -19,7 +19,8 @@
   "type": "module",
   "scripts": {
     "build": "turbo run build",
-    "check": "pnpm format:check && pnpm lint && pnpm knip && pnpm typecheck",
+    "changeset": "changeset",
+    "check": "pnpm format:check && pnpm lint && pnpm knip && pnpm typecheck && pnpm test && pnpm build && pnpm release:check",
     "clean": "turbo run clean",
     "dev": "pnpm --filter openbackpack dev",
     "format": "oxfmt --write .",
@@ -30,12 +31,16 @@
     "knip": "knip",
     "prepare": "husky",
     "precommit": "lint-staged && pnpm typecheck",
+    "release": "pnpm clean && pnpm build && pnpm release:check && changeset publish",
+    "release:check": "node --experimental-strip-types scripts/check-release.ts",
     "start": "pnpm --filter openbackpack dev",
     "test": "vitest run",
     "test:watch": "vitest",
-    "typecheck": "turbo run typecheck"
+    "typecheck": "turbo run typecheck",
+    "version-packages": "changeset version && pnpm install --lockfile-only && pnpm format"
   },
   "devDependencies": {
+    "@changesets/cli": "2.31.1",
     "@types/node": "catalog:",
     "husky": "catalog:",
     "knip": "catalog:",

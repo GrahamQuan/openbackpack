@@ -1,12 +1,13 @@
 {
   "name": "openbackpack",
-  "version": "0.1.0",
+  "version": "0.0.1",
   "description": "OpenBackpack command line interface.",
   "license": "MIT",
   "author": "GrahamQuan",
   "repository": {
     "type": "git",
-    "url": "https://github.com/GrahamQuan/openbackpack"
+    "url": "https://github.com/GrahamQuan/openbackpack",
+    "directory": "packages/cli"
   },
   "bin": {
     "openbackpack": "./dist/index.js",
@@ -16,6 +17,9 @@
     "dist"
   ],
   "type": "module",
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "clean": "rm -rf dist",
@@ -23,7 +27,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@openbackpack/core": "workspace:*",
+    "@openbackpack/core": "workspace:^",
     "effect": "catalog:"
   }
 }

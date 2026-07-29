@@ -1,0 +1,10 @@
+* @GrahamQuan
+
+/.github/workflows/ @GrahamQuan
+/.github/CODEOWNERS @GrahamQuan
+/.changeset/ @GrahamQuan
+/package.json @GrahamQuan
+/pnpm-lock.yaml @GrahamQuan
+/pnpm-workspace.yaml @GrahamQuan
+/packages/*/package.json @GrahamQuan
+/scripts/check-release.ts @GrahamQuan
