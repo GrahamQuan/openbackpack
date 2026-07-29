@@ -1,6 +1,6 @@
 {
   "name": "@openbackpack/core",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Core skill folder sync operations for OpenBackpack.",
   "license": "MIT",
   "author": "GrahamQuan",
