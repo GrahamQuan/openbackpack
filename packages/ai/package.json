@@ -1,0 +1,31 @@
+{
+  "name": "@openbackpack/ai",
+  "version": "0.1.0",
+  "description": "AI SDK tools for OpenBackpack.",
+  "license": "MIT",
+  "author": "GrahamQuan",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/GrahamQuan/openbackpack"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "clean": "rm -rf dist",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@openbackpack/core": "workspace:*",
+    "ai": "catalog:",
+    "zod": "catalog:"
+  }
+}
