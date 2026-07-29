@@ -22,7 +22,7 @@ Feature PR
   ├─ CODEOWNERS / maintainer review
   ├─ required CI
   ├─ required Changeset（公开包行为变化时）
-  └─ squash merge
+  └─ rebase merge
       │
       ▼
 protected main
@@ -31,7 +31,7 @@ protected main
 Changesets Version PR
   ├─ version / CHANGELOG review
   ├─ required CI
-  └─ squash merge（发布授权）
+  └─ rebase merge（发布授权）
       │
       ▼
 protected npm Environment approval（最终部署授权）
@@ -65,7 +65,7 @@ Trusted Publisher 和 GitHub OIDC，不向发布命令提供 `NPM_TOKEN` 或 `NO
   Ruleset 和 protected Environment。
 - 不复制 patch-only Changeset 限制；OpenBackpack 使用正常 semver。
 - 不复制 `flaq_root` 文档中互相冲突的 `Rebase and merge` / `Squash and merge` 约定；OpenBackpack 统一使用
-  `Squash and merge`，本地同步仍使用 rebase。
+  `Rebase and merge`，使 PR 合并与本地同步都保持线性历史。
 - 不把本地 Hook 当成安全控制。
 
 OpenBackpack 的三个 publishable packages 当前都为 `0.1.0`，并且 `openbackpack` 和
@@ -244,13 +244,12 @@ checkout 必须使用完整 history。Version PR branch `changeset-release/main`
 #### General
 
 - Default branch：`main`
-- Merge methods：只启用 `Squash merging`
+- Merge methods：只启用 `Rebase merging`
 - 禁用 merge commits
-- 禁用 rebase merging
+- 禁用 squash merging
 - 启用 auto-merge
 - 启用 “Always suggest updating pull request branches”
 - 启用 “Automatically delete head branches”
-- squash commit title 默认使用 PR title，并要求 PR title 遵循仓库 commit convention
 
 #### Actions
 
@@ -280,7 +279,7 @@ checkout 必须使用完整 history。Version PR branch `changeset-release/main`
 name: protect-main
 enforcement: Active
 target: main
-bypass actors: none
+bypass actors: user `GrahamQuan`（always）
 ```
 
 Rules：
@@ -297,7 +296,7 @@ Rules：
 - require all conversations to be resolved；
 - require status check `quality`，source 固定为 GitHub Actions；
 - required status checks 使用 strict mode：branch 必须与最新 `main` 同步；
-- rules apply to administrators，不配置 routine bypass。
+- rules apply to所有其他 actors；只有 repository owner `GrahamQuan` 拥有显式 always bypass。
 
 仓库当前由个人账号持有。GitHub Merge Queue 只适用于 organization-owned public repository，因此本阶段不配置
 Merge Queue。若仓库迁移到 GitHub Organization，可用 Merge Queue 替换 strict up-to-date branch 要求，并为 CI 增加
@@ -553,7 +552,7 @@ npm view @openbackpack/ai version
 
 失败处理：
 
-- Feature PR / Version PR CI 失败：修复后重新 review，禁止 bypass merge。
+- Feature PR / Version PR CI 失败：修复后重新 review；除 repository owner 的显式 bypass 外，禁止 bypass merge。
 - Environment 未批准：发布保持 pending；这不是失败，不得绕过。
 - Version PR 已 merge 但 publish 失败：先查询 registry，确定是否部分发布，再 fix forward。
 - 部分 fixed-group package 已发布：禁止复用版本；为全组创建下一版本并重新发布。
@@ -664,8 +663,9 @@ git diff --check
 
 ## Definition of Done
 
-- `main` 不能被直接 push、force-push 或删除，管理员也不拥有 routine bypass。
-- 只有 squash merge，且 PR 必须获得所需 review、CODEOWNERS review、conversation resolution 和绿色 `quality`。
+- 除显式 bypass user `GrahamQuan` 外，`main` 不能被直接 push、force-push 或删除。
+- 只有 rebase merge，且非 bypass actor 的 PR 必须获得所需 review、CODEOWNERS review、conversation resolution 和绿色
+  `quality`。
 - public fork PR 只读、无 secrets、不能触发 publish。
 - 所有公开包变更有 Changeset；Version PR 通过同一完整检查。
 - 三个 packages 使用 fixed group 和正常 semver。
