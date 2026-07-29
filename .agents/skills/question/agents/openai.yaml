@@ -1,0 +1,7 @@
+interface:
+  display_name: "Question"
+  short_description: "只讨论和解释，不修改文件；回复语言跟随当前对话，并保留英文关键词与 ASCII 图示"
+  default_prompt: "Use $question to discuss this topic without modifying any files."
+
+policy:
+  allow_implicit_invocation: false

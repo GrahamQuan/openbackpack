@@ -1,0 +1,29 @@
+{
+  "name": "openbackpack",
+  "version": "0.1.0",
+  "description": "OpenBackpack command line interface.",
+  "license": "MIT",
+  "author": "GrahamQuan",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/GrahamQuan/openbackpack"
+  },
+  "bin": {
+    "openbackpack": "./dist/index.js",
+    "openbp": "./dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "clean": "rm -rf dist",
+    "dev": "pnpm --filter @openbackpack/core build && tsx src/index.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@openbackpack/core": "workspace:*",
+    "effect": "catalog:"
+  }
+}

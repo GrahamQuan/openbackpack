@@ -1,17 +1,54 @@
 {
-  "name": "openbackpack",
-  "version": "0.0.1",
-  "description": "",
-  "main": "index.js",
-  "scripts": {
-    "start": "node index.js",
-    "publish": "npm publish"
-  },
-  "keywords": [],
+  "name": "@openbackpack/repo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local capability and skill folder sync for AI agent workflows.",
+  "keywords": [
+    "agents",
+    "ai",
+    "capabilities",
+    "codex",
+    "skills"
+  ],
+  "license": "MIT",
   "author": "GrahamQuan",
   "repository": {
     "type": "git",
     "url": "https://github.com/GrahamQuan/openbackpack"
   },
-  "license": "MIT"
+  "type": "module",
+  "scripts": {
+    "build": "turbo run build",
+    "check": "pnpm format:check && pnpm lint && pnpm knip && pnpm typecheck",
+    "clean": "turbo run clean",
+    "dev": "pnpm --filter openbackpack dev",
+    "format": "oxfmt --write .",
+    "format:check": "oxfmt --check .",
+    "lint": "oxlint . --deny-warnings",
+    "lint:fix": "oxlint . --fix --deny-warnings",
+    "lint-staged": "lint-staged",
+    "knip": "knip",
+    "prepare": "husky",
+    "precommit": "lint-staged && pnpm typecheck",
+    "start": "pnpm --filter openbackpack dev",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "turbo run typecheck"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "husky": "catalog:",
+    "knip": "catalog:",
+    "lint-staged": "catalog:",
+    "oxfmt": "catalog:",
+    "oxlint": "catalog:",
+    "tsx": "catalog:",
+    "turbo": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  },
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "packageManager": "pnpm@10.33.0"
 }

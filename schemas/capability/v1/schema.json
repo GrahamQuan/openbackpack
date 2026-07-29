@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.openbackpack.org/capability/v1/schema.json",
+  "title": "OpenBackpack Capability Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "name", "sourcePath", "hash", "createdAt", "updatedAt", "supportedFiles"],
+  "properties": {
+    "$schema": {
+      "const": "https://schemas.openbackpack.org/capability/v1/schema.json"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+    },
+    "sourcePath": {
+      "type": "string"
+    },
+    "hash": {
+      "type": "string"
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "supportedFiles": {
+      "type": "array",
+      "items": {
+        "const": "SKILL.md"
+      },
+      "minItems": 1
+    }
+  }
+}
