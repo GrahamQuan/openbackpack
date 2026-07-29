@@ -1,6 +1,6 @@
 {
   "name": "@openbackpack/ai",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "AI SDK tools for OpenBackpack.",
   "license": "MIT",
   "author": "GrahamQuan",
