@@ -20,7 +20,6 @@ jobs:
     environment: npm
     permissions:
       contents: write
-      pull-requests: write
       id-token: write
     steps:
       - name: Check out repository
@@ -53,14 +52,21 @@ jobs:
       - name: Run quality gate
         run: pnpm check
 
-      - name: Create version pull request or publish
-        id: changesets
-        uses: changesets/action@a45c4d594aa4e2c509dc14a9f2b3b67ba3780d0d # v1.9.0
-        with:
-          publish: pnpm release
-          version: pnpm version-packages
-          title: "chore: release packages"
-          commit: "chore: release packages"
-          commitMode: github-api
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
+      - name: Detect pending Changesets
+        id: release-state
+        shell: bash
+        run: |
+          if find .changeset -maxdepth 1 -type f -name '*.md' ! -name README.md | grep -q .; then
+            echo "publish=false" >> "${GITHUB_OUTPUT}"
+            echo "::notice::Pending Changesets found. Create and review a manual Version PR before publishing."
+          else
+            echo "publish=true" >> "${GITHUB_OUTPUT}"
+          fi
+
+      - name: Publish packages with npm OIDC
+        if: steps.release-state.outputs.publish == 'true'
+        run: pnpm release
+
+      - name: Push release tags
+        if: steps.release-state.outputs.publish == 'true'
+        run: git push origin --tags
